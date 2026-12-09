@@ -1,0 +1,20 @@
+{
+    "version": 1,
+    "label": "re1mon_syntax_colors",
+    "description": "",
+    "colors": {
+        "TextboxBG": "#000000",
+        "ParmSyntaxPlainColor": "#bcbec3",
+        "ParmSyntaxStringColor": "#79a978",
+        "ParmSyntaxVarColor": "#c892ca",
+        "ParmSyntaxFuncColor": "#8888c1",
+        "ParmSyntaxKeywordColor": "#6799c0",
+        "ParmSyntaxQuoteColor": "#c59172",
+        "ParmSyntaxNumberColor": "#ebb845",
+        "ParmSyntaxRefColor": "#d2cf9c",
+        "ParmSyntaxCommentColor": "#7b7e84",
+        "ParmSyntaxErrorColor": "#e14640",
+        "ParmSyntaxTypeColor": "#93d4eb",
+        "ParmSyntaxExtraColor": "#8b588a"
+    }
+}

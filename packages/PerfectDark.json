@@ -1,0 +1,4 @@
+{
+    "enable": true,
+    "hpath": "$HOUDINI_PACKAGE_PATH/PerfectDark"
+}

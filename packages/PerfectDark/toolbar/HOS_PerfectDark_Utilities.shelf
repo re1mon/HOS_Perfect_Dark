@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shelfDocument>
+    <shelfSet name="HOS_PerfectDark_Utilities_Set" label="HOS Perfect Dark Utilities">
+        <memberToolshelf name="HOS_PerfectDark_Utilities"/>
+    </shelfSet>
+
+    <toolshelf name="HOS_PerfectDark_Utilities" label="HOS Perfect Dark Utilities">
+        <memberTool name="HOS_RAT_File_Cleaner"/>
+        <memberTool name="HOS_EXR_File_Cleaner"/>
+        <memberTool name="HOS_Spare_Parameter_Cleaner"/>
+        <memberTool name="HOS_Path_Validator"/>
+    </toolshelf>
+
+    <tool name="HOS_RAT_File_Cleaner" label="HOS RAT File Cleaner" icon="re1mon_rat_cleaner.png">
+        <helpText><![CDATA[Select a folder, inspect its .rat files, and confirm before deletion. Subfolders are not scanned.]]></helpText>
+        <script scriptType="python"><![CDATA[
+import hos_rat_cleaner
+hos_rat_cleaner.run()
+        ]]></script>
+    </tool>
+
+    <tool name="HOS_EXR_File_Cleaner" label="HOS EXR File Cleaner" icon="re1mon_exr_cleaner.png">
+        <helpText><![CDATA[Select a folder, inspect its .exr files, and confirm before deletion. Subfolders are not scanned.]]></helpText>
+        <script scriptType="python"><![CDATA[
+import hos_exr_cleaner
+hos_exr_cleaner.run()
+        ]]></script>
+    </tool>
+
+    <tool name="HOS_Spare_Parameter_Cleaner" label="HOS HDA Spare Parameter Cleaner" icon="re1mon_spare_parameter_cleaner.png">
+        <helpText><![CDATA[Select the HDA instances named in Houdini's parameter-layout warning. This mirrors Destroy All Spare Parameters without editing the shared HDA definition.]]></helpText>
+        <script scriptType="python"><![CDATA[
+import hos_spare_parameter_cleaner
+hos_spare_parameter_cleaner.run()
+        ]]></script>
+    </tool>
+
+    <tool name="HOS_Path_Validator" label="HOS Path Validator" icon="re1mon_path_validator.png">
+        <helpText><![CDATA[Select nodes to inspect file-reference parameters for valid, missing, empty, unresolved, or non-filesystem paths. Read-only.]]></helpText>
+        <script scriptType="python"><![CDATA[
+import hos_path_validator
+hos_path_validator.run()
+        ]]></script>
+    </tool>
+</shelfDocument>

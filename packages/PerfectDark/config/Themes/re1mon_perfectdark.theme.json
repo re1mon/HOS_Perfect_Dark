@@ -1,0 +1,11 @@
+{
+    "name": "re1mon_PerfectDark",
+    "theme": {
+        "base": [89.88, 0.0, 9.25],
+        "primary": [210, 0.0, 66.0],
+        "highlight": [210, 0.0, 7.0],
+        "uncheckedUseField": true,
+        "fieldAdjust": -30.0,
+        "category": "Custom"
+    }
+}
