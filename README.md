@@ -1,5 +1,7 @@
 # HOS — Perfect Dark
 
+![HOS Perfect Dark workspace preview](perfect_dark_preview.png)
+
 Perfect Dark is a Houdini workspace customization and productivity package from Houdini Oversimplified (HOS).
 
 It combines:
