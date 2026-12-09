@@ -1,0 +1,180 @@
+# HOS — Perfect Dark
+
+Perfect Dark is a Houdini workspace customization and productivity package from Houdini Oversimplified (HOS).
+
+It combines:
+
+- UI and syntax color themes.
+- A custom desktop layout.
+- Keyboard shortcuts.
+- HOS utility shelves and tools.
+- Lightweight production cleanup utilities.
+
+## Requirements
+
+- Houdini 22.0.
+- Windows, Linux, or macOS package installation supported by Houdini.
+- The current utility modules were tested with Houdini 22.0 Python 3.13 on Windows.
+
+Other Houdini Python builds may require a matching `pythonX.Ylibs` directory.
+
+## Installation methods
+
+### Method A — Release ZIP
+
+This is the recommended method for regular users.
+
+1. Download a versioned Perfect Dark ZIP release.
+2. Extract its `packages` folder.
+3. Open Houdini's user package directory:
+
+   ```text
+   $HOUDINI_USER_PREF_DIR/packages
+   ```
+
+   On the tested Windows setup, this was:
+
+   ```text
+   C:\Users\Re1mon\Documents\houdini22.0\packages
+   ```
+
+4. Copy both items into that directory:
+
+   ```text
+   packages\PerfectDark.json
+   packages\PerfectDark\
+   ```
+
+5. Restart Houdini.
+6. Use the Package Browser to confirm that `PerfectDark.json` is loaded.
+
+The release payload is only:
+
+```text
+packages\PerfectDark.json
+packages\PerfectDark\
+```
+
+### Method B — Git development checkout
+
+This method is for contributors and advanced users who want updates through
+`git pull`.
+
+1. Clone the repository anywhere, for example:
+
+   ```text
+   D:\Tools\HOS_Perfect_Dark\
+   ```
+
+2. Create a local pointer JSON inside Houdini's user `packages` directory:
+
+   ```json
+   {
+       "enable": true,
+       "hpath": "D:/Tools/HOS_Perfect_Dark/packages/PerfectDark"
+   }
+   ```
+
+3. Save it as something such as:
+
+   ```text
+   PerfectDark_DEV.json
+   ```
+
+4. Restart Houdini or reload the package.
+5. Pull updates into the checkout when needed:
+
+   ```text
+   git pull
+   ```
+
+6. Restart Houdini or reload the package again to load the updated files.
+
+The pointer path must use the user's actual clone location. The project's
+`PerfectDark_DEV.json` is an example for the original development machine and
+must not be copied unchanged by other users.
+
+Do not use the Git `main` branch as a stable production dependency unless the
+checkout is pinned to a tested commit or release tag.
+
+## Enabling Perfect Dark components
+
+After installation, components can be enabled independently. This lets users
+keep only the parts they want.
+
+### Confirm the package
+
+Open the Package Browser and confirm that `PerfectDark.json` is loaded and
+enabled. If the package is disabled, activate it and reload the package.
+
+### UI theme
+
+1. Open **Edit → Color Theme**.
+2. Select `re1mon_PerfectDark`.
+3. Use **Preview** to inspect it.
+4. Click **Accept** to apply it.
+
+### Syntax colors
+
+1. Open **Edit → Syntax Highlighting**.
+2. Select `re1mon_syntax_colors`.
+3. Click **Apply** or **Accept**.
+
+### Desktop layout
+
+1. Open Houdini's desktop selector.
+2. Choose `Perfect_Dark`.
+
+### Keyboard shortcuts
+
+1. Open **Edit → Hotkeys**.
+2. Open the **Keymap** menu.
+3. Select `re1mon_perfectdark_shortcuts`.
+
+Houdini may persist a selected keymap as a user preference. Deactivating the
+package may therefore leave the keymap available until it is changed manually.
+
+### Utilities shelf
+
+1. Open the shelf-set menu on the shelf toolbar.
+2. Enable **HOS Perfect Dark Utilities**.
+3. Use the utility buttons as described in
+   [`packages/PerfectDark/UTILITIES.md`](packages/PerfectDark/UTILITIES.md).
+
+The package can be enabled without enabling every optional component.
+
+## Utilities
+
+Enable the **HOS Perfect Dark Utilities** shelf to access:
+
+- **HOS RAT File Cleaner** — scans the selected folder for `.rat` files and asks for confirmation before deletion.
+- **HOS EXR File Cleaner** — scans the selected folder for `.exr` files and asks for confirmation before deletion.
+- **HOS HDA Spare Parameter Cleaner** — repairs selected HDA instances with local parameter-layout modifications by removing local spare parameters after confirmation.
+
+The RAT and EXR cleaners scan only the selected folder by default. They do not scan subfolders. The HDA cleaner does not edit the shared HDA definition and supports Houdini Undo.
+
+Read the package guide at [`packages/PerfectDark/UTILITIES.md`](packages/PerfectDark/UTILITIES.md).
+
+## Removing the package
+
+1. Deactivate `PerfectDark.json` in Houdini's Package Browser.
+2. Close Houdini.
+3. Remove the `PerfectDark.json` file and `PerfectDark` folder from the Houdini packages directory.
+
+Houdini may retain separately selected preferences, such as a custom keymap. These may require manual restoration.
+
+## HOS resources
+
+[HOS knowledge base and resources](https://volcano-jar-f61.notion.site/HOUDINI-OVER-SIMPLIFIED-HOS-3ad392019a5e80a48678e81cb47dfbd3)
+
+Instagram: [@re1mon](https://instagram.com/re1mon/)  
+X: [@GerardoJustel](https://x.com/GerardoJustel/)  
+LinkedIn: [Gerardo Justel](https://linkedin.com/in/gerardo-justel-ochandorena-a5b17575/)
+
+## Project status
+
+Package validation and the initial utilities have been tested incrementally in Houdini 22.0. Compatibility with other Houdini versions and release packaging are still being evaluated.
+
+## License
+
+This project is released under the [MIT License](LICENSE).

@@ -1,0 +1,12 @@
+# Local development pointer; contains a machine-specific path.
+PerfectDark_DEV.json
+
+# Generated Python/cache files.
+__pycache__/
+*.py[cod]
+
+# Temporary release staging and local files.
+dist/
+*.tmp
+*.bak
+.DS_Store
