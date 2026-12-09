@@ -2,7 +2,7 @@
 
 All notable changes to Perfect Dark are documented here.
 
-## [Unreleased]
+## [2.0.0] — 2026-12-09
 
 ### Added
 
@@ -15,13 +15,18 @@ All notable changes to Perfect Dark are documented here.
 - RAT File Cleaner with folder analysis, size reporting, confirmation, and error reporting.
 - EXR File Cleaner with folder analysis, size reporting, confirmation, and error reporting.
 - HDA Spare Parameter Cleaner for selected HDA instances with local parameter-layout modifications.
+- Path Validator for selected nodes with read-only external path status reporting.
 - HOS tool-specific icons with a consistent flat technical aesthetic.
 - Development package descriptor for direct loading from the project checkout.
-- Incremental Phase 01 and Phase 02 test reports under `tests/reports/`.
+- Incremental Phase 01 and Phase 02 validation during development.
 
 ### Notes
 
 - RAT and EXR scanning is non-recursive by default.
 - The HDA cleaner removes local spare parameters only; it does not edit shared HDA definitions.
 - The current tested Houdini build uses Python 3.13.
-- Public release packaging and compatibility testing for other Houdini versions remain in progress.
+- The release payload was tested with Houdini 22.0; compatibility with other Houdini versions remains unverified.
+
+## [Unreleased]
+
+Future changes will be listed here.
