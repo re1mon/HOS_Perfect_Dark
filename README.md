@@ -66,7 +66,8 @@ This method is for contributors and advanced users who want updates through
    D:\Tools\HOS_Perfect_Dark\
    ```
 
-2. Create a local pointer JSON inside Houdini's user `packages` directory:
+2. Copy `PerfectDark_DEV.example.json` from the repository and edit its
+   `hpath` to the actual clone location. For example:
 
    ```json
    {
@@ -75,7 +76,7 @@ This method is for contributors and advanced users who want updates through
    }
    ```
 
-3. Save it as something such as:
+3. Save the edited file inside Houdini's user `packages` directory as:
 
    ```text
    PerfectDark_DEV.json
@@ -90,9 +91,10 @@ This method is for contributors and advanced users who want updates through
 
 6. Restart Houdini or reload the package again to load the updated files.
 
-The pointer path must use the user's actual clone location. The project's
-`PerfectDark_DEV.json` is an example for the original development machine and
-must not be copied unchanged by other users.
+The pointer path must use the user's actual clone location. The tracked
+`PerfectDark_DEV.example.json` is intentionally a template and must be edited
+before use. The local `PerfectDark_DEV.json` remains machine-specific and is
+ignored by Git.
 
 Do not use the Git `main` branch as a stable production dependency unless the
 checkout is pinned to a tested commit or release tag.
