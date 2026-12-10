@@ -1,0 +1,1 @@
+Dummy non-image file for HOS File Renamer testing.
