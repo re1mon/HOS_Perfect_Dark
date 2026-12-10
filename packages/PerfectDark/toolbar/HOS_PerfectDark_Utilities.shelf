@@ -9,7 +9,6 @@
         <memberTool name="HOS_EXR_File_Cleaner"/>
         <memberTool name="HOS_Spare_Parameter_Cleaner"/>
         <memberTool name="HOS_Path_Validator"/>
-        <memberTool name="HOS_File_Renamer"/>
     </toolshelf>
 
     <tool name="HOS_RAT_File_Cleaner" label="HOS RAT File Cleaner" icon="re1mon_rat_cleaner.png">
@@ -41,14 +40,6 @@ hos_spare_parameter_cleaner.run()
         <script scriptType="python"><![CDATA[
 import hos_path_validator
 hos_path_validator.run()
-        ]]></script>
-    </tool>
-
-    <tool name="HOS_File_Renamer" label="HOS File Renamer">
-        <helpText><![CDATA[Preview and safely apply sequential renaming in a selected folder, with optional subfolder scanning and confirmation.]]></helpText>
-        <script scriptType="python"><![CDATA[
-import hos_file_renamer
-hos_file_renamer.run()
         ]]></script>
     </tool>
 </shelfDocument>
