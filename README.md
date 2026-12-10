@@ -10,7 +10,7 @@ It combines:
 - A custom desktop layout.
 - Keyboard shortcuts.
 - HOS utility shelves and tools.
-- Lightweight production cleanup utilities.
+- File renaming and lightweight production cleanup utilities.
 
 ## Requirements
 
@@ -153,9 +153,11 @@ Enable the **HOS Perfect Dark Utilities** shelf to access:
 
 - **HOS RAT File Cleaner** — scans the selected folder for `.rat` files and asks for confirmation before deletion.
 - **HOS EXR File Cleaner** — scans the selected folder for `.exr` files and asks for confirmation before deletion.
+- **HOS File Renamer** — previews and safely applies find/replace, sequential numbering, number preservation, number repositioning, recursive scanning, and collision checks.
 - **HOS HDA Spare Parameter Cleaner** — repairs selected HDA instances with local parameter-layout modifications by removing local spare parameters after confirmation.
+- **HOS Path Validator** — reports the status of external file references on selected nodes without modifying them.
 
-The RAT and EXR cleaners scan only the selected folder by default. They do not scan subfolders. The HDA cleaner does not edit the shared HDA definition and supports Houdini Undo.
+The RAT and EXR cleaners scan only the selected folder by default. They do not scan subfolders. The HDA cleaner does not edit the shared HDA definition and supports Houdini Undo. The File Renamer always previews changes and requires explicit confirmation before renaming.
 
 Read the package guide at [`packages/PerfectDark/UTILITIES.md`](packages/PerfectDark/UTILITIES.md).
 
@@ -177,7 +179,7 @@ LinkedIn: [Gerardo Justel](https://linkedin.com/in/gerardo-justel-ochandorena-a5
 
 ## Project status
 
-Package validation and the initial utilities have been tested incrementally in Houdini 22.0. Compatibility with other Houdini versions and release packaging are still being evaluated.
+Package validation and the utilities, including the File Renamer, have been tested incrementally in Houdini 22.0. Compatibility with other Houdini versions remains unverified. The latest release is available from the GitHub Releases page.
 
 ## License
 

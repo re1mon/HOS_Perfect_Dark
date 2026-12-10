@@ -3,6 +3,27 @@
 The utilities are available from the **HOS Perfect Dark Utilities** shelf.
 All utility buttons use the HOS tool-specific icons.
 
+## File Renamer
+
+Use this tool to rename files from a selected folder with a live preview and
+explicit confirmation before any filesystem changes.
+
+1. Click **HOS File Renamer** and select a folder.
+2. Set a file filter, such as `*.exr` or `*.exr, *.rat`.
+3. Enable **Include subfolders** when recursive scanning is needed.
+4. Use **Find text** and **Replace with** for name changes such as
+   `file_01.exr` to `banana_01.exr`.
+5. Choose **Preserve existing numbers** or **Renumber sequentially**.
+6. Choose whether numbers stay in place, move to the beginning, or move to the
+   end.
+7. Review the preview table, then click **Rename Files** and confirm with
+   **Yes**.
+
+The tool uses the last numeric group in a filename when multiple numeric groups
+are present. It checks for duplicate or existing target names before renaming
+and uses temporary names internally to avoid collisions. **Cancel** and
+**Refresh Preview** do not rename files.
+
 ## RAT File Cleaner
 
 1. Click **HOS RAT File Cleaner**.

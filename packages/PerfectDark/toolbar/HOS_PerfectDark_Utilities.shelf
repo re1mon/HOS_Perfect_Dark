@@ -9,6 +9,8 @@
         <memberTool name="HOS_EXR_File_Cleaner"/>
         <memberTool name="HOS_Spare_Parameter_Cleaner"/>
         <memberTool name="HOS_Path_Validator"/>
+        <memberTool name="HOS_File_Renamer"/>
+        <memberTool name="HOS_Three_Point_Aligner"/>
     </toolshelf>
 
     <tool name="HOS_RAT_File_Cleaner" label="HOS RAT File Cleaner" icon="re1mon_rat_cleaner.png">
@@ -40,6 +42,22 @@ hos_spare_parameter_cleaner.run()
         <script scriptType="python"><![CDATA[
 import hos_path_validator
 hos_path_validator.run()
+        ]]></script>
+    </tool>
+
+    <tool name="HOS_File_Renamer" label="HOS File Renamer" icon="re1mon_file_renamer.png">
+        <helpText><![CDATA[Preview and safely apply sequential file renaming with recursive scanning, filters, numbering controls, collision checks, and confirmation.]]></helpText>
+        <script scriptType="python"><![CDATA[
+import hos_file_renamer
+hos_file_renamer.run()
+        ]]></script>
+    </tool>
+
+    <tool name="HOS_Three_Point_Aligner" label="HOS Three-Point Aligner">
+        <helpText><![CDATA[Pick three points on a scanned object: contact/origin, forward, and up/Y. Creates an aligned copy on the world ground plane and leaves the source unchanged.]]></helpText>
+        <script scriptType="python"><![CDATA[
+import hos_three_point_aligner_tool
+hos_three_point_aligner_tool.run()
         ]]></script>
     </tool>
 </shelfDocument>
