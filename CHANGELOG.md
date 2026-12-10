@@ -43,6 +43,24 @@ All notable changes to Perfect Dark are documented here.
 
 - Tested with dummy files covering numbering gaps, leading numbers, recursive scanning, find/replace, cancellation, refresh, and collision detection.
 
-## [Unreleased]
+## [2.2.0] — 2026-12-10
 
-Future changes will be listed here.
+### Added
+
+- HOS Three-Point Aligner for orienting geometry from ordered three-point
+  source and destination frames.
+- Ground alignment mode that levels the picked plane to world Y and maps the
+  picked forward direction to world +Z.
+- Source-object alignment and an `adjustment` Transform SOP for final tweaks.
+- Flat 2D Three-Point Aligner and Documentation shelf icons.
+- First-positioned HOS Perfect Dark Documentation shelf button that opens the
+  complete `UTILITIES.md` guide.
+- Three-Point Aligner usage documentation in the package guide and utilities
+  reference.
+- Manual Keep Last N Backups shelf tool with numeric `_bak` ordering, preview,
+  confirmation, and Windows Recycle Bin handling.
+
+### Changed
+
+- Removed obsolete Three-Point Aligner development scenes, test data, and
+  Blender reference material from the project tree.

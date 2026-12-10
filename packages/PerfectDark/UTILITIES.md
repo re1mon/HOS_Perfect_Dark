@@ -61,6 +61,61 @@ layout was modified through the parameter gear menu.
 The tool skips non-HDA nodes, removes only local spare parameters, and does
 not edit the shared HDA definition.
 
+## Keep Last N Backups
+
+Use this manual shelf tool to reduce numbered Houdini backups for the current
+scene without permanently deleting them.
+
+1. Save the scene first.
+2. Click **HOS Keep Last N Backups**.
+3. Choose how many newest backups to keep: `5`, `3`, `2`, `1`, or `0`.
+4. Review the exact files listed under **Keep** and **Recycle**.
+5. Confirm **Recycle listed backups** only when the preview is correct.
+
+The tool scans only the `backup` folder beside the current scene and matches
+that scene's exact stem, numbered `_bak` suffix, and extension. It sorts the
+suffix numerically, so `bak100` is newer than `bak9`. Choosing `0` recycles
+every matched backup. Files are sent to the Windows Recycle Bin; there is no
+permanent-delete fallback and no automatic cleanup on save.
+
+If `HOUDINI_BACKUP_DIR` is configured, the tool reports the alternate location
+and stops instead of scanning it. Other scenes, unrelated files, the open scene,
+and malformed filenames are ignored.
+
+## Three-Point Aligner
+
+Use this tool to orient and move a mesh from an ordered three-point frame.
+
+1. Go to **Object** level and click **HOS Three-Point Aligner** on the
+   **HOS Perfect Dark Utilities** shelf.
+2. Select the geometry object to move and press **Enter**.
+3. In the geometry viewport, hold **Shift** and pick three points in this
+   order:
+   - `0` — initial/contact point
+   - `1` — forward point
+   - `2` — plane-defining point
+4. Press **Enter** after selecting the three points.
+5. Choose the destination:
+   - **Ground Plane** levels the picked plane to world Y and points the picked
+     forward direction toward world +Z.
+   - **Destination Object** lets you select another geometry object, then
+     pick its three destination points in the same `0`, `1`, `2` order while
+     holding **Shift**, followed by **Enter**.
+
+The tool creates the result inside the original geometry object:
+
+```text
+/obj/<source_object>/HOS_3Point_alignment
+/obj/<source_object>/adjustment
+```
+
+The **adjustment** Transform SOP starts with an identity transform so you can
+make final translation, rotation, or scale tweaks without changing the solved
+alignment. The original source SOP remains connected as the input.
+
+For the complete frame behavior and troubleshooting notes, see
+`THREE_POINT_ALIGNER.md`.
+
 ## Compatibility note
 
 The current package was tested with Houdini 22.0 using Python 3.13. Other

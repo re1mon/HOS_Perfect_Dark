@@ -10,7 +10,7 @@ It combines:
 - A custom desktop layout.
 - Keyboard shortcuts.
 - HOS utility shelves and tools.
-- File renaming and lightweight production cleanup utilities.
+- File renaming, backup management, and lightweight production cleanup utilities.
 
 ## Requirements
 
@@ -34,10 +34,10 @@ This is the recommended method for regular users.
    $HOUDINI_USER_PREF_DIR/packages
    ```
 
-   On the tested Windows setup, this was:
+   On Windows, this is commonly:
 
    ```text
-   C:\Users\Re1mon\Documents\houdini22.0\packages
+   %USERPROFILE%\Documents\houdini22.0\packages
    ```
 
 4. Copy both items into that directory:
@@ -154,10 +154,13 @@ Enable the **HOS Perfect Dark Utilities** shelf to access:
 - **HOS RAT File Cleaner** — scans the selected folder for `.rat` files and asks for confirmation before deletion.
 - **HOS EXR File Cleaner** — scans the selected folder for `.exr` files and asks for confirmation before deletion.
 - **HOS File Renamer** — previews and safely applies find/replace, sequential numbering, number preservation, number repositioning, recursive scanning, and collision checks.
+- **HOS Keep Last N Backups** — previews numbered backups of the current saved scene and sends older matches to the Windows Recycle Bin.
 - **HOS HDA Spare Parameter Cleaner** — repairs selected HDA instances with local parameter-layout modifications by removing local spare parameters after confirmation.
 - **HOS Path Validator** — reports the status of external file references on selected nodes without modifying them.
+- **HOS Three-Point Aligner** — orients and moves geometry from ordered three-point frames, either onto the ground plane or another object.
+- **HOS Perfect Dark Documentation** — opens the complete utilities guide.
 
-The RAT and EXR cleaners scan only the selected folder by default. They do not scan subfolders. The HDA cleaner does not edit the shared HDA definition and supports Houdini Undo. The File Renamer always previews changes and requires explicit confirmation before renaming.
+The RAT and EXR cleaners scan only the selected folder by default. They do not scan subfolders. The HDA cleaner does not edit the shared HDA definition and supports Houdini Undo. The File Renamer always previews changes and requires explicit confirmation before renaming. The Keep Last N Backups tool matches only the current scene's exact numbered backups, uses numeric suffix ordering, and sends files to the Windows Recycle Bin without a permanent-delete fallback. The Three-Point Aligner keeps the original source SOP and creates an editable `adjustment` Transform SOP.
 
 Read the package guide at [`packages/PerfectDark/UTILITIES.md`](packages/PerfectDark/UTILITIES.md).
 
@@ -179,7 +182,7 @@ LinkedIn: [Gerardo Justel](https://linkedin.com/in/gerardo-justel-ochandorena-a5
 
 ## Project status
 
-Package validation and the utilities, including the File Renamer, have been tested incrementally in Houdini 22.0. Compatibility with other Houdini versions remains unverified. The latest release is available from the GitHub Releases page.
+Package validation and the utilities, including the File Renamer, Keep Last N Backups, and Three-Point Aligner, have been tested incrementally in Houdini 22.0. Compatibility with other Houdini versions remains unverified. The latest release is available from the GitHub Releases page.
 
 ## License
 
