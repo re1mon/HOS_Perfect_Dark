@@ -59,8 +59,3 @@ All notable changes to Perfect Dark are documented here.
   reference.
 - Manual Keep Last N Backups shelf tool with numeric `_bak` ordering, preview,
   confirmation, and Windows Recycle Bin handling.
-
-### Changed
-
-- Removed obsolete Three-Point Aligner development scenes, test data, and
-  Blender reference material from the project tree.
