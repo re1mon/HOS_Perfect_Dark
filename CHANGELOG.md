@@ -27,6 +27,22 @@ All notable changes to Perfect Dark are documented here.
 - The current tested Houdini build uses Python 3.13.
 - The release payload was tested with Houdini 22.0; compatibility with other Houdini versions remains unverified.
 
+## [2.1.0] — 2026-12-10
+
+### Added
+
+- HOS File Renamer with a Houdini-style preview dialog for selected folders.
+- Optional recursive scanning and comma-separated filename filters.
+- Find/replace controls with prefix and suffix support.
+- Preserve-existing-number and sequential-renumber modes.
+- Number placement controls for keeping numbers in place or moving them to the beginning or end.
+- Collision validation, explicit Yes/No confirmation, and temporary-name renaming safeguards.
+- File Renamer shelf icon and end-user documentation.
+
+### Validation
+
+- Tested with dummy files covering numbering gaps, leading numbers, recursive scanning, find/replace, cancellation, refresh, and collision detection.
+
 ## [Unreleased]
 
 Future changes will be listed here.
