@@ -12,14 +12,6 @@ It combines:
 - HOS utility shelves and tools.
 - File renaming, backup management, and lightweight production cleanup utilities.
 
-## Requirements
-
-- Houdini 22.0.
-- Windows, Linux, or macOS package installation supported by Houdini.
-- The current utility modules were tested with Houdini 22.0 Python 3.13 on Windows.
-
-Other Houdini Python builds may require a matching `pythonX.Ylibs` directory.
-
 ## Installation methods
 
 ### Method A — Release ZIP
@@ -101,6 +93,14 @@ ignored by Git.
 Do not use the Git `main` branch as a stable production dependency unless the
 checkout is pinned to a tested commit or release tag.
 
+## Requirements
+
+- Houdini 22.0.
+- Windows, Linux, or macOS package installation supported by Houdini.
+- The current utility modules were tested with Houdini 22.0 Python 3.13 on Windows.
+
+Other Houdini Python builds may require a matching `pythonX.Ylibs` directory.
+
 ## Enabling Perfect Dark components
 
 After installation, components can be enabled independently. This lets users
@@ -157,6 +157,8 @@ Enable the **HOS Perfect Dark Utilities** shelf to access:
 - **HOS Keep Last N Backups** — previews numbered backups of the current saved scene and sends older matches to the Windows Recycle Bin.
 - **HOS HDA Spare Parameter Cleaner** — repairs selected HDA instances with local parameter-layout modifications by removing local spare parameters after confirmation.
 - **HOS Path Validator** — reports the status of external file references on selected nodes without modifying them.
+![HOS Three-Point Aligner demonstration](docs/media/hos_three_point_aligner.gif)
+
 - **HOS Three-Point Aligner** — orients and moves geometry from ordered three-point frames, either onto the ground plane or another object.
 - **HOS Perfect Dark Documentation** — opens the complete utilities guide.
 
