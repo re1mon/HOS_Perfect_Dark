@@ -2,6 +2,11 @@
 
 All notable changes to Perfect Dark are documented here.
 
+## Unreleased
+
+- Added Perfect Dark Setup with independent workspace choices and Revert.
+- Fixed File Renamer recovery for interrupted swaps and rename chains.
+
 ## [2.0.0] — 2026-12-09
 
 ### Added

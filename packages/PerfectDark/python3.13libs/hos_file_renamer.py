@@ -7,6 +7,7 @@ change, validates collisions, and uses temporary names during the rename.
 import fnmatch
 import re
 from pathlib import Path
+from uuid import uuid4
 
 import hou
 
@@ -121,10 +122,8 @@ def _build_pairs(
             number_mode,
             number_position,
         )
-        if target is None:
-            skipped += 1
-            continue
-        pairs.append((path, target))
+        if target.name != path.name:
+            pairs.append((path, target))
         sequence += increment
     return pairs, skipped
 
@@ -134,10 +133,20 @@ def _validate_pairs(pairs):
     if len(set(targets)) != len(targets):
         return ["Two or more files would receive the same target name."]
     sources = {source for source, _target in pairs}
-    conflicts = [target for target in targets if target.exists() and target not in sources]
+    conflicts = [target for target in targets if _exists(target) and target not in sources]
     if conflicts:
         return ["Target files already exist:\n" + "\n".join(str(path) for path in conflicts)]
     return []
+
+
+def _exists(path):
+    return path.exists() or path.is_symlink()
+
+
+def _move(source, target):
+    if _exists(target):
+        raise FileExistsError(f"Destination is occupied: {target}")
+    source.rename(target)
 
 
 def _rename_pairs(pairs):
@@ -145,34 +154,45 @@ def _rename_pairs(pairs):
     if errors:
         return [], errors
 
-    temporary_pairs = []
-    completed = []
+    staged = []
+    finalized = []
+    targets = {target for _, target in pairs}
     try:
-        for index, (source, target) in enumerate(pairs):
-            temporary = source.with_name(f".__hos_rename_tmp_{index}__{source.name}")
-            while temporary.exists():
-                index += 1
-                temporary = source.with_name(f".__hos_rename_tmp_{index}__{source.name}")
-            source.rename(temporary)
-            temporary_pairs.append((temporary, target, source))
-        for temporary, target, source in temporary_pairs:
-            temporary.rename(target)
-            completed.append((source, target))
+        for source, target in pairs:
+            temporary = source.with_name(f".__hos_rename_tmp_{uuid4().hex}")
+            while temporary in targets or _exists(temporary):
+                temporary = source.with_name(f".__hos_rename_tmp_{uuid4().hex}")
+            _move(source, temporary)
+            staged.append((source, temporary, target))
+        for source, temporary, target in staged:
+            _move(temporary, target)
+            finalized.append((source, temporary, target))
     except OSError as error:
         errors = [str(error)]
-        for temporary, target, source in reversed(temporary_pairs):
+        remaining = staged[len(finalized):]
+        # Clear final names before restoring originals. A final name can also
+        # be another file's original name, as in a swap or a rename chain.
+        unrecovered = []
+        for source, temporary, target in reversed(finalized):
             try:
-                if target.exists():
-                    target.rename(source)
-                elif temporary.exists():
-                    temporary.rename(source)
+                _move(target, temporary)
+                remaining.append((source, temporary, target))
             except OSError as restore_error:
-                errors.append(f"Could not restore {source}: {restore_error}")
-        return completed, errors
-    return completed, []
+                unrecovered.append((source, target))
+                errors.append(f"Could not restore {source} from {target}: {restore_error}")
+        for source, temporary, _ in remaining:
+            try:
+                _move(temporary, source)
+            except OSError as restore_error:
+                unrecovered.append((source, temporary))
+                errors.append(f"Could not restore {source} from {temporary}: {restore_error}")
+        if not unrecovered:
+            errors.append("All original file names were restored.")
+        return unrecovered, errors
+    return pairs, []
 
 
-class _RenamerDialog(QtWidgets.QDialog):
+class _RenamerDialog(QtWidgets.QDialog if QtWidgets else object):
     def __init__(self, folder):
         super().__init__(hou.qt.mainWindow())
         self.folder = folder
@@ -309,7 +329,7 @@ class _RenamerDialog(QtWidgets.QDialog):
             target = pair_lookup.get(path)
             current = str(path.relative_to(self.folder))
             new_name = str(target.relative_to(self.folder)) if target else current
-            status = "Ready" if target and target != path else "Unchanged"
+            status = "Ready" if target else "Unchanged"
             for column, value in enumerate((current, new_name, status)):
                 self.table.setItem(row, column, QtWidgets.QTableWidgetItem(value))
         self.summary.setText(f"Found {len(files)} file(s); {len(self.pairs)} ready to rename; {skipped} skipped.")

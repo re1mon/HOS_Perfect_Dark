@@ -103,6 +103,11 @@ Other Houdini Python builds may require a matching `pythonX.Ylibs` directory.
 
 ## Enabling Perfect Dark components
 
+For quick setup, enable **HOS Perfect Dark Utilities** from the shelf-set menu.
+Open **HOS Perfect Dark Setup**, select the components you want and click
+**Apply**. Reopen Setup and click **Revert** to restore the previous settings.
+You can also configure each component manually below.
+
 After installation, components can be enabled independently. This lets users
 keep only the parts they want.
 

@@ -1,7 +1,20 @@
 # Perfect Dark Utilities
 
 The utilities are available from the **HOS Perfect Dark Utilities** shelf.
-All utility buttons use the HOS tool-specific icons.
+
+## Perfect Dark Setup
+
+1. Open **HOS Perfect Dark Setup** on the utilities shelf.
+2. Select the theme, syntax colors, shortcuts, desktop or utilities shelf.
+3. Click **Apply**. If you select both the desktop and shelf, Setup adds the
+   shelf set to the Perfect Dark desktop. Expand the shelf dock if collapsed.
+4. To undo Setup changes, reopen the tool and click **Revert**. This restores
+   all saved choices, including the shelf on its original desktop. Settings
+   you changed manually after applying are preserved.
+
+**Refresh** checks for installed files. Setup stores restore information in
+`$HOUDINI_USER_PREF_DIR/PerfectDark/setup_state.json`. Desktop and shelf
+changes follow Houdini's normal desktop saving behavior.
 
 ## File Renamer
 
@@ -23,6 +36,9 @@ The tool uses the last numeric group in a filename when multiple numeric groups
 are present. It checks for duplicate or existing target names before renaming
 and uses temporary names internally to avoid collisions. **Cancel** and
 **Refresh Preview** do not rename files.
+
+If a batch fails, the tool attempts to restore the original names and reports
+the location of any file it could not restore.
 
 ## RAT File Cleaner
 

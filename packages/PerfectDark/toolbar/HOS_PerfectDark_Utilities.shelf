@@ -6,6 +6,7 @@
 
     <toolshelf name="HOS_PerfectDark_Utilities" label="HOS Perfect Dark Utilities">
         <memberTool name="HOS_Perfect_Dark_Documentation"/>
+        <memberTool name="HOS_Perfect_Dark_Setup"/>
         <memberTool name="HOS_RAT_File_Cleaner"/>
         <memberTool name="HOS_EXR_File_Cleaner"/>
         <memberTool name="HOS_Spare_Parameter_Cleaner"/>
@@ -20,6 +21,14 @@
         <script scriptType="python"><![CDATA[
 import hos_perfect_dark_documentation
 hos_perfect_dark_documentation.run()
+        ]]></script>
+    </tool>
+
+    <tool name="HOS_Perfect_Dark_Setup" label="HOS Perfect Dark Setup" icon="BUTTONS_gear">
+        <helpText><![CDATA[Apply selected Perfect Dark workspace settings or restore the previous settings saved by Setup.]]></helpText>
+        <script scriptType="python"><![CDATA[
+import hos_perfect_dark_setup
+hos_perfect_dark_setup.run()
         ]]></script>
     </tool>
 
