@@ -4,6 +4,10 @@ All notable changes to Perfect Dark are documented here.
 
 ## Unreleased
 
+- Added HOS Headless Render to the Utilities shelf on Windows. It detects
+  Redshift Classic, Redshift Solaris, Karma CPU and Karma XPU from the
+  selected node and runs Hython independently with optional frame and
+  output overrides, project-local logs and first-frame verification.
 - Added Perfect Dark Setup with independent workspace choices and Revert.
 - Fixed File Renamer recovery for interrupted swaps and rename chains.
 

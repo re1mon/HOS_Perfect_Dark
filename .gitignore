@@ -1,8 +1,12 @@
 # Local development pointer; contains a machine-specific path.
 PerfectDark_DEV.json
 
+# Local Houdini test scenes, backups and rendered images.
+/testScene/
+
 # Generated Python/cache files.
 __pycache__/
+.hos_render/
 *.py[cod]
 
 # Temporary release staging and local files.

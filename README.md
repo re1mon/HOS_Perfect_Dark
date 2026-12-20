@@ -165,6 +165,7 @@ Enable the **HOS Perfect Dark Utilities** shelf to access:
 ![HOS Three-Point Aligner demonstration](docs/media/hos_three_point_aligner.gif)
 
 - **HOS Three-Point Aligner** — orients and moves geometry from ordered three-point frames, either onto the ground plane or another object.
+- **[HOS Headless Render](packages/PerfectDark/UTILITIES.md#headless-render)** — render a saved scene in a separate Hython process on Windows. Select a render node to detect Redshift Classic, Redshift Solaris, Karma CPU or Karma XPU. Optional frame and output overrides apply only to the render job.
 - **HOS Perfect Dark Documentation** — opens the complete utilities guide.
 
 The RAT and EXR cleaners scan only the selected folder by default. They do not scan subfolders. The HDA cleaner does not edit the shared HDA definition and supports Houdini Undo. The File Renamer always previews changes and requires explicit confirmation before renaming. The Keep Last N Backups tool matches only the current scene's exact numbered backups, uses numeric suffix ordering, and sends files to the Windows Recycle Bin without a permanent-delete fallback. The Three-Point Aligner keeps the original source SOP and creates an editable `adjustment` Transform SOP.

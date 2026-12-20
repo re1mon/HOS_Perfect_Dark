@@ -132,6 +132,60 @@ alignment. The original source SOP remains connected as the input.
 For the complete frame behavior and troubleshooting notes, see
 `THREE_POINT_ALIGNER.md`.
 
+## Headless Render
+
+Render a saved scene in a separate Hython process while you keep working
+in Houdini. The worker loads the saved file and never saves its overrides.
+You can close Houdini once the render is running.
+
+All four workflows were tested on Windows with Houdini 22.0.466.
+
+| Workflow | Select in Render node |
+|---|---|
+| Redshift Classic | Redshift ROP |
+| Redshift Solaris | Redshift Solaris asset or USD Render ROP using Redshift |
+| Karma CPU | Karma ROP or USD Render ROP configured for CPU |
+| Karma XPU | Karma ROP or USD Render ROP configured for XPU |
+
+### Launch a render
+
+1. Save your scene and click **HOS Headless Render**. Use **Browse** for
+   a trusted external HIP, HIPLC or HIPNC file. Loading scenes in another
+   process still runs their scripts. File and renderer licenses must allow the job.
+2. Select a **Render node**. The detected renderer appears automatically.
+   Use **Refresh** after edits.
+   If a Solaris node is missing, check its renderer and RenderSettings
+   prim. A settings LOP needs an executable render driver.
+3. Optionally override the range and image filename. Use a frame token
+   such as `$HIP/render/test.$F4.exr`. Choose a fresh output location.
+   Existing images can be overwritten. For USD ROPs, the product preview
+   can show an evaluated frame. Multiple products disable the USD ROP override.
+   For a quick test, set Start to 1001, End to 1003 and Step to 1.
+4. **Validate Job** checks the selected configuration. **Copy Command**
+   copies a PowerShell command referencing a project-local JSON file.
+   **Launch Render** starts Hython using the current Houdini installation.
+   Only the GUI can request a scene save. The worker applies overrides in memory.
+5. Each job needs write access beside the selected scene. Check the displayed
+   `$HIP/.hos_render/<job>/` directory for `status.json`, `startup.log`
+   (captured process output) and the optional `render.log` (worker events).
+   When logging is enabled, the console displays worker milestones and
+   the detailed renderer output goes to disk. Keep job files until completion.
+
+### Closing Houdini and checking results
+
+**Close Houdini after first frame** defaults off. It requires a new or updated first image
+and checks for unsaved changes before requesting window closure. Later
+frames can still fail. Automatic closure stays disabled for unresolved product
+paths and Redshift outputs with a beauty suffix or mismatched extension.
+Keep Houdini open for your first test. Native Solaris ROPs may invoke Husk
+internally. The shelf tool launches only Hython. Execution preferences live in
+`$HOUDINI_USER_PREF_DIR/PerfectDark/headless_render.json`.
+
+If a job fails, open the displayed job folder and look for the first error
+in `startup.log`. If you used **Copy Command**, run the command in PowerShell
+to start the job. Copying alone only creates the job file. After the job
+finishes, you can remove its folder if you no longer need its logs or command.
+
 ## Compatibility note
 
 The current package was tested with Houdini 22.0 using Python 3.13. Other

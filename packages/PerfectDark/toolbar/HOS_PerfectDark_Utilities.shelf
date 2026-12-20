@@ -14,6 +14,7 @@
         <memberTool name="HOS_File_Renamer"/>
         <memberTool name="HOS_Keep_Last_N_Backups"/>
         <memberTool name="HOS_Three_Point_Aligner"/>
+        <memberTool name="HOS_Headless_Render"/>
     </toolshelf>
 
     <tool name="HOS_Perfect_Dark_Documentation" label="HOS Perfect Dark Documentation" icon="re1mon_documentation.png">
@@ -85,6 +86,14 @@ hos_backup_cleaner.run()
         <script scriptType="python"><![CDATA[
 import hos_three_point_aligner_tool
 hos_three_point_aligner_tool.run()
+        ]]></script>
+    </tool>
+
+    <tool name="HOS_Headless_Render" label="HOS Headless Render" icon="re1mon_headless_render.png">
+        <helpText><![CDATA[Inspect a saved scene and launch an independent Hython render.]]></helpText>
+        <script scriptType="python"><![CDATA[
+import hos_headless_render
+hos_headless_render.run()
         ]]></script>
     </tool>
 
