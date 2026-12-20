@@ -26,12 +26,6 @@ This is the recommended method for regular users.
    $HOUDINI_USER_PREF_DIR/packages
    ```
 
-   On Windows, this is commonly:
-
-   ```text
-   %USERPROFILE%\Documents\houdini22.0\packages
-   ```
-
 4. Copy both items into that directory:
 
    ```text
