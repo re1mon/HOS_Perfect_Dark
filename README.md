@@ -18,7 +18,7 @@ It combines:
 
 This is the recommended method for regular users.
 
-1. Download a versioned Perfect Dark ZIP release.
+1. Download `HOS_Perfect_Dark_v2.3.0.zip` from the [v2.3.0 release](https://github.com/re1mon/HOS_Perfect_Dark/releases/tag/v2.3.0). Choose the packaged ZIP under **Assets**.
 2. Extract its `packages` folder.
 3. Open Houdini's user package directory:
 

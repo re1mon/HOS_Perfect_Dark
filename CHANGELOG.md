@@ -2,7 +2,7 @@
 
 All notable changes to Perfect Dark are documented here.
 
-## Unreleased
+## [2.3.0] — 2026-12-20
 
 ### Added
 
