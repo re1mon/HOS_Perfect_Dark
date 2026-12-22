@@ -4,9 +4,12 @@ import hou
 
 CLASSIC = "Redshift — Classic"
 RS = "Redshift — Solaris"
+OCTANE = "Octane — Classic"
+OCTANE_USD = "Octane — Solaris"
 CPU = "Karma CPU — Solaris"
 XPU = "Karma XPU — Solaris"
 DELEGATES = {"HdRedshiftRendererPlugin": RS, "BRAY_HdKarma": CPU,
+             "HdOctaneRendererPlugin": OCTANE_USD,
              "BRAY_HdKarmaXPU": XPU}
 
 
@@ -19,7 +22,7 @@ def raw(parm):
         return parm.evalAsString()
 
 
-def usd_info(node):
+def usd_info(node, *, check_camera=False):
     delegate = node.evalParm("renderer")
     source = node.parm("loppath").evalAsNode()
     if source is None and node.inputs():
@@ -38,13 +41,28 @@ def usd_info(node):
     if delegate == "default_delegate":
         delegate = prim.GetAttribute("husk:default_delegate").Get()
     if delegate not in DELEGATES:
-        raise ValueError("Choose an explicit Karma or Redshift delegate on the USD ROP")
+        raise ValueError("Choose Karma, Redshift or Octane on the USD Render ROP")
     targets = prim.GetRelationship("products").GetForwardedTargets()
     products = []
     for target in targets:
         product = stage.GetPrimAtPath(target)
         if not product:
             raise ValueError(f"Missing render product {target}")
+        if check_camera and delegate == "HdOctaneRendererPlugin":
+            override_camera = node.parm("override_camera")
+            override_path = override_camera.evalAsString() if override_camera else ""
+            cameras = ([override_path] if override_path else
+                       product.GetRelationship("camera").GetForwardedTargets() or
+                       prim.GetRelationship("camera").GetForwardedTargets())
+            for camera in cameras:
+                camera_prim = stage.GetPrimAtPath(camera)
+                if not camera_prim or camera_prim.GetTypeName() != "Camera":
+                    available = [str(p.GetPath()) for p in stage.Traverse()
+                                 if p.GetTypeName() == "Camera"]
+                    raise ValueError(
+                        f"Octane camera {camera} is missing or invalid at frame {hou.frame():g}. "
+                        f"Available cameras: {', '.join(available[:10]) or 'none'}. "
+                        "Set Camera on the Octane LOP or restore its source.")
         products.append(str(product.GetAttribute("productName").Get(hou.frame()) or ""))
     override = raw(node.parm("outputimage"))
     return DELEGATES[delegate], "outputimage", override or " | ".join(products), len(targets) == 1
@@ -79,6 +97,9 @@ def describe(node):
     elif kind == "Redshift_ROP":
         renderer, key = CLASSIC, "RS_outputFileNamePrefix"
         output = raw(node.parm(key))
+    elif kind == "Octane_ROP":
+        renderer, key = OCTANE, "HO_img_fileName"
+        output = raw(node.parm(key))
     elif kind == "karma":
         renderer = {"cpu": CPU, "xpu": XPU}[node.evalParm("engine")]
         key = "picture"
@@ -105,6 +126,9 @@ def describe(node):
 
 
 def apply_output(node, info, override):
+    if info["renderer"] == OCTANE_USD:
+        # Validate the composed stage at the first job frame, before launching husk.
+        _, _, template, single = usd_info(node, check_camera=True)
     if override:
         if not info["safe"]:
             raise ValueError("Output override requires exactly one render product")
@@ -114,12 +138,24 @@ def apply_output(node, info, override):
             Path(parm.evalAsString()).parent.mkdir(parents=True, exist_ok=True)
         parm.deleteAllKeyframes()
         parm.set(override, follow_parm_reference=False)
-    if info["renderer"] == CLASSIC:
-        for name, value in (("RS_outputEnable", 1), ("RS_renderToMPlay", 0)):
+    if info["renderer"] in (CLASSIC, OCTANE):
+        octane = info["renderer"] == OCTANE
+        switches = (("HO_img_enable", 1), ("HO_renderToMPlay", 0)) if octane else (
+            ("RS_outputEnable", 1), ("RS_renderToMPlay", 0))
+        for name, value in switches:
             parm = node.parm(name)
+            if octane and parm is None:
+                raise ValueError(f"Missing Octane output control: {name}")
             if parm:
                 parm.deleteAllKeyframes()
                 parm.set(value, follow_parm_reference=False)
+    if info["renderer"] == OCTANE_USD and not override and info["safe"]:
+        # Re-read time-sampled products after the worker sets the first frame.
+        path = hou.text.expandString(template)
+        if (not single or not Path(path).is_absolute() or "$" in path
+                or Path(path).suffix.lower() in ("", ".hip", ".hiplc", ".hipnc")):
+            raise ValueError(f"Set an absolute Octane image output with an extension: {path}")
+        return Path(path)
     if override or info["key"] != "outputimage":
         path = node.evalParm(info["key"])
         if not path or "$" in path or Path(path).suffix.lower() in (".hip", ".hiplc", ".hipnc"):

@@ -144,8 +144,24 @@ All four workflows were tested on Windows with Houdini 22.0.466.
 |---|---|
 | Redshift Classic | Redshift ROP |
 | Redshift Solaris | Redshift Solaris asset or USD Render ROP using Redshift |
+| Octane Classic | Octane ROP in `/out` for OBJ/SOP scenes |
+| Octane Solaris | USD Render ROP connected to Octane settings with **Renderer** set to **Octane** |
 | Karma CPU | Karma ROP or USD Render ROP configured for CPU |
 | Karma XPU | Karma ROP or USD Render ROP configured for XPU |
+
+For Octane Classic, configure the image filename and format on the ROP.
+The worker enables file output and disables MPlay in memory. For Solaris,
+select the USD Render ROP. The Octane 1.3 LOP supplies settings and does
+not specify a default delegate in the tested setup. Leave the output
+override empty to retain the scene's product naming. With a single product,
+use an absolute output path after variable expansion, such as a path under
+`$HIP/render`. The worker creates the folder and verifies the first image.
+
+Before launching, check that the camera selected on the Octane LOP exists
+on the connected stage. A bypassed reference can remove that camera.
+If the worker reports a missing camera, choose an available camera or
+restore the reference, save the scene and retry. Enable logging to capture
+Husk statistics in `startup.log`.
 
 ### Launch a render
 

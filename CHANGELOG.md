@@ -2,6 +2,23 @@
 
 All notable changes to Perfect Dark are documented here.
 
+## [2.4.0] — 2026-12-22
+
+### Added
+
+- HOS Headless Render detects Octane Classic ROPs for OBJ/SOP scenes and
+  USD Render ROPs using Octane in Solaris. Both workflows were tested on
+  Windows with Houdini 22.0.466 and Octane 2027.1.
+- Octane Solaris jobs check the selected camera before starting Husk.
+  If the camera is missing, the error lists available stage cameras.
+
+### Fixed
+
+- For a single Octane Solaris product with no output override, the worker
+  creates the output directory and checks that the first image was written.
+  Missing output now reports an error. Logging includes Husk render statistics
+  when the USD Render ROP's verbosity was previously off.
+
 ## [2.3.0] — 2026-12-20
 
 ### Added

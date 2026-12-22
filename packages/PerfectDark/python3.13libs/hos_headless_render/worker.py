@@ -34,6 +34,10 @@ def execute(job, report):
     if effective:
         hou.setFrame(effective[0])
     path = adapters.apply_output(node, info, job["output"])
+    if info["renderer"] == adapters.OCTANE_USD and job.get("log"):
+        verbose = driver.parm("verbose")
+        if verbose and not verbose.eval():
+            verbose.set(3, follow_parm_reference=False)
     if driver is not node:
         if not node.evalParm("RS_outputEnable"):
             raise ValueError("Enable Image File Output on the Solaris Redshift node")
@@ -46,6 +50,8 @@ def execute(job, report):
         path.parent.mkdir(parents=True, exist_ok=True)
     # Classic Redshift may add a suffix or change the extension itself.
     expected = path if effective else None
+    if info["renderer"] == adapters.OCTANE_USD and info["safe"] and not expected:
+        raise ValueError("Specify a frame range to verify the Octane image")
     if expected and info["key"] == "RS_outputFileNamePrefix":
         settings = hou.node(job["node"])
         fmt = settings.parm("RS_outputFileFormat")
@@ -84,7 +90,8 @@ def execute(job, report):
     if node.errors():
         raise RuntimeError("\n".join(node.errors()))
     if expected and not image_written():
-        raise RuntimeError(f"Renderer returned without writing the first image: {expected}")
+        warnings = "\n".join(node.warnings())
+        raise RuntimeError(f"No new image found at the expected path: {expected}\n{warnings}")
     report("done", "Render finished" if expected else "ROP finished. Image path unverified.",
            verified=bool(expected))
 
