@@ -22,6 +22,8 @@ jobs:
           git fetch -q --depth=1 https://github.com/re1mon/HOS_Perfect_Dark.git "$REV"
           test "$(git rev-parse FETCH_HEAD)" = "$REV"
           TZ=Europe/Madrid git archive --format=zip --output="$ZIP" "$REV" packages
+          sha256sum "$ZIP"
           echo "264ff81ee4a6e2bdd6184324c3546fc588a25f1db074ac8d372e59b24ee2e9cc  $ZIP" | sha256sum -c -
           git show "$REV:CHANGELOG.md" | sed -n '/^## \[2.4.0\]/,/^## \[2.3.0\]/{ /^## /!p; }' > notes.md
           gh release create v2.4.0 "$ZIP" --target "$REV" --title "Perfect Dark v2.4.0 — Octane Support" --notes-file notes.md
+          gh release view v2.4.0 --json url,assets --jq '{url, assets: [.assets[] | {name,size,digest}]}'
