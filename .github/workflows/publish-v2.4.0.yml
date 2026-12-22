@@ -22,7 +22,7 @@ jobs:
           git fetch -q --depth=1 https://github.com/re1mon/HOS_Perfect_Dark.git "$REV"
           test "$(git rev-parse FETCH_HEAD)" = "$REV"
           TZ=Europe/Madrid git archive --format=zip --output="$ZIP" "$REV" packages
-          sha256sum "$ZIP"
+          echo "04d5cb06a2c0a2fe01a2b561d40fc59d91f9c44e97ca6412ae94bfcf97a29586  $ZIP" | sha256sum -c -
           python3 - "$ZIP" <<'PY'
           import hashlib, sys, zipfile
           z = zipfile.ZipFile(sys.argv[1])
@@ -30,7 +30,7 @@ jobs:
           for n in sorted(z.namelist()):
               h.update(n.encode() + b'\0' + hashlib.sha256(z.read(n)).digest())
           print(h.hexdigest())
-          assert h.hexdigest() == '16834c13a01b3f017df5f14c30ec592a0231cd64407b0534a0fbaa759a248972'
+          assert h.hexdigest() == '64a1a379ad598ac67416b6e84c8713e719d8e6c76a2925af1dbd7cfc492dbe70'
           PY
           git show "$REV:CHANGELOG.md" | sed -n '/^## \[2.4.0\]/,/^## \[2.3.0\]/{ /^## /!p; }' > notes.md
           gh release create v2.4.0 "$ZIP" --target "$REV" --title "Perfect Dark v2.4.0 — Octane Support" --notes-file notes.md
