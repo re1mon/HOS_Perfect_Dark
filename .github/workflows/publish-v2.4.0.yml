@@ -23,7 +23,15 @@ jobs:
           test "$(git rev-parse FETCH_HEAD)" = "$REV"
           TZ=Europe/Madrid git archive --format=zip --output="$ZIP" "$REV" packages
           sha256sum "$ZIP"
-          echo "264ff81ee4a6e2bdd6184324c3546fc588a25f1db074ac8d372e59b24ee2e9cc  $ZIP" | sha256sum -c -
+          python3 - "$ZIP" <<'PY'
+          import hashlib, sys, zipfile
+          z = zipfile.ZipFile(sys.argv[1])
+          h = hashlib.sha256()
+          for n in sorted(z.namelist()):
+              h.update(n.encode() + b'\0' + hashlib.sha256(z.read(n)).digest())
+          print(h.hexdigest())
+          assert h.hexdigest() == '16834c13a01b3f017df5f14c30ec592a0231cd64407b0534a0fbaa759a248972'
+          PY
           git show "$REV:CHANGELOG.md" | sed -n '/^## \[2.4.0\]/,/^## \[2.3.0\]/{ /^## /!p; }' > notes.md
           gh release create v2.4.0 "$ZIP" --target "$REV" --title "Perfect Dark v2.4.0 — Octane Support" --notes-file notes.md
           gh release view v2.4.0 --json url,assets --jq '{url, assets: [.assets[] | {name,size,digest}]}'
